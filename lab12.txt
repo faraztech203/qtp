@@ -1,0 +1,124 @@
+use practice_db
+
+db.students.insertMany([
+  {
+    "student_id": 101,
+    "name": "Ahmed Raza",
+    "department": "Software Engineering",
+    "semester": 5,
+    "cgpa": 3.4
+  },
+  {
+    "student_id": 102,
+    "name": "Ayesha Khan",
+    "department": "Computer Science",
+    "semester": 4,
+    "cgpa": 3.8
+  },
+  {
+    "student_id": 103,
+    "name": "Bilal Tariq",
+    "department": "Software Engineering",
+    "semester": 3,
+    "cgpa": 2.9
+  },
+  {
+    "student_id": 104,
+    "name": "Zainab Malik",
+    "department": "Data Science",
+    "semester": 6,
+    "cgpa": 3.5
+  },
+  {
+    "student_id": 105,
+    "name": "Usman Ali",
+    "department": "Software Engineering",
+    "semester": 7,
+    "cgpa": 3.1
+  }
+])
+
+
+db.students.find({ "department": "Software Engineering" })
+
+
+db.students.find({ "cgpa": { "$gt": 3.2 } })
+
+
+db.students.updateOne(
+  { "student_id": 103 },
+  { "$set": { "cgpa": 3.3 } }
+)
+
+
+db.students.deleteOne({ "student_id": 105 })
+
+
+db.students.find()
+
+
+
+
+
+
+unseen
+
+use practice_db
+
+db.courses.insertMany([
+  {
+    "course_code": "SE2311",
+    "course_title": "Database Systems",
+    "credit_hours": 4,
+    "department": "Software Engineering"
+  },
+  {
+    "course_code": "SE1122",
+    "course_title": "Data Structures and Algorithms",
+    "credit_hours": 4,
+    "department": "Software Engineering"
+  },
+  {
+    "course_code": "CS1011",
+    "course_title": "Introduction to Computing",
+    "credit_hours": 3,
+    "department": "Computer Science"
+  },
+  {
+    "course_code": "SE2101",
+    "course_title": "Software Engineering",
+    "credit_hours": 3,
+    "department": "Software Engineering"
+  },
+  {
+    "course_code": "DS3012",
+    "course_title": "Machine Learning",
+    "credit_hours": 4,
+    "department": "Data Science"
+  }
+])
+
+// Retrieve only courses with more than 3 credit hours
+db.courses.find({ "credit_hours": { "$gt": 3 } })
+
+
+{ "credit_hours": { "$gt": 3 } }
+
+
+// Increase semester by 1 for all Software Engineering students
+db.students.updateMany(
+  { "department": "Software Engineering" },
+  { "$inc": { "semester": 1 } }
+)
+
+// Verify the modified records
+db.students.find({ "department": "Software Engineering" })
+
+
+db.students.deleteMany({
+  "semester": { "$lt": 2 },
+  "cgpa": { "$lt": 2.5 }
+})
+
+
+{ "cgpa": -1 }
